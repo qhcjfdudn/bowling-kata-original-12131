@@ -20,3 +20,15 @@ def test_one_spare():
         game.roll(0)
 
     assert game.score() == 16
+
+
+def test_one_strike():
+    game = Game()
+
+    game.roll(10)
+    game.roll(3)
+    game.roll(4)
+    for _ in range(16):
+        game.roll(0)
+
+    assert game.score() == 24
