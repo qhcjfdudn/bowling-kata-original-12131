@@ -8,3 +8,15 @@ def test_gutter_game_scores_zero():
         game.roll(0)
 
     assert game.score() == 0
+
+
+def test_one_spare():
+    game = Game()
+
+    game.roll(5)
+    game.roll(5)
+    game.roll(3)
+    for _ in range(17):
+        game.roll(0)
+
+    assert game.score() == 16
